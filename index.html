@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENHA NO CHAT | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-claro: #121212;
+            --verde: #00FF41; 
+            --branco: #FFFFFF;
+            --cinza: #888888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--preto);
+            color: var(--branco);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--preto-claro);
+        }
+
+        .logo {
+            color: var(--verde);
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            padding: 5px 12px;
+            border: 1px solid var(--verde);
+            border-radius: 20px;
+            color: var(--verde);
+        }
+
+        main { display: flex; flex: 1; }
+
+        aside {
+            width: 300px;
+            background: var(--preto-claro);
+            border-right: 1px solid #333;
+            display: none;
+        }
+
+        @media (min-width: 768px) { aside { display: block; } }
+
+        .chat-list-item {
+            padding: 15px;
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .avatar { width: 40px; height: 40px; background: var(--verde); border-radius: 50%; }
+
+        .chat-window { flex: 1; display: flex; flex-direction: column; position: relative; }
+
+        #messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg { max-width: 70%; padding: 12px; border-radius: 15px; font-size: 14px; }
+        .received { background: #333; align-self: flex-start; }
+        .sent { background: var(--verde); color: var(--preto); font-weight: bold; align-self: flex-end; }
+
+        .input-area {
+            padding: 20px;
+            background: var(--preto-claro);
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            background: #222;
+            border: 1px solid #444;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--verde); }
+
+        .send-btn {
+            background: var(--verde);
+            border: none;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* PAYWALL SYSTEM */
+        #paywall {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.98);
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .price-card {
+            background: #1a1a1a;
+            border: 2px solid var(--verde);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .amount { font-size: 50px; font-weight: 900; color: var(--verde); margin: 10px 0; }
+        
+        .pay-button {
+            background: var(--verde);
+            color: var(--preto);
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .pay-button:hover { background: var(--branco); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">VENHA NO CHAT</div>
+        <div id="trial-status" class="status-badge">Acesso Grátis Ativo</div>
+    </header>
+
+    <main>
+        <aside>
+            <div class="chat-list-item">
+                <div class="avatar"></div>
+                <div><strong>Suporte VenhaChat</strong><br><small style="color:var(--verde)">Online</small></div>
+            </div>
+            <div class="chat-list-item">
+                <div class="avatar" style="background: #444;"></div>
+                <div><strong>Usuário Exemplo</strong><br><small style="color:var(--cinza)">Offline</small></div>
+            </div>
+        </aside>
+
+        <section class="chat-window">
+            <div id="paywall">
+                <div class="price-card">
+                    <h2 style="color: var(--verde)">ACESSO EXPIRADO</h2>
+                    <p style="margin: 15px 0; color: #ccc;">Seus 3 meses grátis no <b>Venha no Chat</b> terminaram.</p>
+                    <div class="amount">300 MTs</div>
+                    <p>por mês</p>
+                    <a href="https://wa.me/25883330976?text=Olá!+Quero+pagar+a+assinatura+de+300MTs+do+Venha+no+Chat" class="pay-button">PAGAR VIA M-PESA</a>
+                    <p style="font-size: 10px; margin-top: 15px; color: #555;">Fale conosco para liberar seu acesso.</p>
+                </div>
+            </div>
+
+            <div id="messages">
+                <div class="msg received">Bem-vindo ao <b>Venha no Chat</b>! Você tem 3 meses de teste grátis a partir de hoje.</div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Digite uma mensagem...">
+                <button class="send-btn" onclick="enviarMensagem()">Enviar</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- LOGICA DE TEMPO ---
+        // Se a data de cadastro for de 3 meses atras, ele bloqueia.
+        // Hoje é 07/02/2026.
+        const dataCadastro = "2026-02-07"; 
+
+        function checarAcesso() {
+            const dataHoje = new Date();
+            const dataInicio = new Date(dataCadastro);
+            
+            // Calcula diferença em meses
+            const diffMeses = (dataHoje.getFullYear() - dataInicio.getFullYear()) * 12 + (dataHoje.getMonth() - dataInicio.getMonth());
+
+            if (diffMeses >= 3) {
+                document.getElementById('paywall').style.display = 'flex';
+                document.getElementById('trial-status').innerText = 'ASSINATURA EXPIRADA';
+                document.getElementById('trial-status').style.color = 'red';
+                document.getElementById('trial-status').style.borderColor = 'red';
+            }
+        }
+
+        function enviarMensagem() {
+            const input = document.getElementById('userInput');
+            const container = document.getElementById('messages');
+            
+            if(input.value.trim() !== "") {
+                const msg = document.createElement('div');
+                msg.className = 'msg sent';
+                msg.innerText = input.value;
+                container.appendChild(msg);
+                input.value = "";
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        // Executar checagem
+        window.onload = checarAcesso;
+
+        // Permitir enviar com a tecla Enter
+        document.getElementById("userInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                enviarMensagem();
+            }
+        });
+    </script>
+</body>
+</html>
